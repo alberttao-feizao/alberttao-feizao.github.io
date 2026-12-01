@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAO Wenjian (Albert) · AI Application Development</title>
+  <meta name="description" content="TAO Wenjian (Albert), 陶文键. M.Sc. in Computational Social Science · Statistics at The Chinese University of Hong Kong, Shenzhen. AI application development and forward-deployed solutions.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face{font-family:"DM Serif Display";src:url("assets/dm-serif-display.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    :root{--paper:#f8f7f4;--white:#fff;--ink:#1d2732;--muted:#5d6873;--quiet:#7a848e;--blue:#275a88;--blue-soft:#e9f0f7;--teal:#1f6b5c;--teal-soft:#e4f1ed;--line:#e0e4e8;--night:#0d1520;--display:"DM Serif Display",Georgia,"Songti SC",STSong,serif;--serif:Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--max:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4,p,figure,ul,dl,dd{margin:0}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    img,svg{display:block;max-width:100%;height:auto}
+    :focus-visible{outline:3px solid #6fa3d4;outline-offset:4px}
+    html.lang-en .zh,html.lang-zh .en{display:none!important}
+    .wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+    .skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:#fff;padding:12px 18px}
+    .skip:focus{top:12px}
+
+    .nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s,border-color .25s,color .25s;border-bottom:1px solid transparent;color:#fff}
+    .nav.solid{background:rgba(248,247,244,.96);border-bottom-color:var(--line);color:var(--ink)}
+    .nav-inner{height:68px;display:flex;align-items:center;gap:28px}
+    .brand{font:20px var(--display);white-space:nowrap}
+    .nav-links{display:flex;gap:26px;margin-left:auto}
+    .nav-links a{font-size:13px;letter-spacing:.03em;opacity:.86;min-height:44px;display:flex;align-items:center}
+    .nav-links a:hover{opacity:1}
+    .lang-toggle{display:flex;border:1px solid currentColor;border-radius:999px;padding:3px;gap:2px}
+    .lang-toggle button{background:transparent;border:0;color:inherit;font-size:12px;padding:6px 12px;border-radius:999px;min-height:32px;min-width:46px}
+    .lang-toggle button[aria-pressed="true"]{background:currentColor}
+    .lang-toggle button[aria-pressed="true"] span{color:var(--night)}
+    .nav.solid .lang-toggle button[aria-pressed="true"] span{color:var(--paper)}
+
+    .hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;background:var(--night);color:#fff;overflow:hidden}
+    .hero-bg{position:absolute;inset:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+    .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,14,22,.93) 0%,rgba(9,14,22,.8) 34%,rgba(9,14,22,.25) 62%,rgba(9,14,22,.05) 80%),linear-gradient(0deg,rgba(9,14,22,.55),transparent 35%)}
+    .hero-content{position:relative;z-index:1;width:min(var(--max),calc(100% - 64px));margin:0 auto;display:flex;justify-content:flex-end}
+    .hero-text{width:min(500px,100%);padding:120px 0 90px}
+    .hero h1{font:400 clamp(46px,6vw,76px)/1.05 var(--display)}
+    .name-alt{font:22px/1.5 var(--serif);color:rgba(255,255,255,.72);margin-top:14px;letter-spacing:.08em}
+    .hero-rule{width:46px;height:1px;background:rgba(255,255,255,.55);margin:30px 0 26px}
+    .degree{font:500 clamp(17px,1.55vw,21px)/1.5 var(--serif);white-space:nowrap}
+    .school{font-size:14px;color:rgba(255,255,255,.72);margin-top:8px}
+    .focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none;padding:0}
+    .focus li{font-size:12px;letter-spacing:.04em;padding:5px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:rgba(255,255,255,.9)}
+    .scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:1;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;gap:8px}
+    .scroll-cue::after{content:"";width:1px;height:30px;background:rgba(255,255,255,.45)}
+
+    .section{padding:88px 0;border-top:1px solid var(--line)}
+    .kicker{display:block;font-size:11px;letter-spacing:.2em;color:var(--blue);margin-bottom:12px}
+    h2{font:400 clamp(30px,3.4vw,40px)/1.3 var(--display);margin-bottom:38px}
+    html.lang-zh h2{font-family:var(--serif);font-weight:500}
+
+    .about-grid{display:grid;grid-template-columns:250px 1fr;gap:72px;align-items:start}
+    .about-photo{background:#fff;border:1px solid var(--line);padding:10px}
+    .about-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+    .about-body p{font-size:16px;line-height:1.95;color:var(--muted);max-width:44em}
+    .about-body p+p{margin-top:22px}
+    .about-body .intro{font:20px/1.7 var(--serif);color:var(--ink)}
+    .about-body .intro .school-big{display:inline-block;font-size:1.32em;font-weight:600;color:var(--blue);margin:0 2px}
+    .about-body strong{font-weight:600;color:var(--ink)}
+    .about-body .cta{color:var(--ink);font-weight:500}
+
+    .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+    .skill{border-top:2px solid var(--ink);padding-top:18px}
+    .skill h3{font:600 17px/1.5 var(--serif);margin-bottom:14px}
+    .skill ul{list-style:none;padding:0}
+    .skill li{font-size:14px;color:var(--muted);line-height:2}
+
+    .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.03em;padding:3px 10px;border-radius:999px;white-space:nowrap}
+    .badge.dev{background:var(--blue-soft);color:var(--blue)}
+    .badge.fde{background:var(--teal-soft);color:var(--teal)}
+    .badge.live{background:#e7f3e8;color:#2e6b34}
+    .badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#3b8a43}
+    .badge.award{background:#f6eedd;color:#7a5512}
+    .badge.diary{background:#eef0f8;color:#4b4386}
+    .badge.oss{background:#eeedf6;color:#4b4386}
+
+    .projects{background:var(--white)}
+    .legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-18px 0 40px;font-size:12px;color:var(--quiet)}
+    .proj{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+    .proj:first-of-type{border-top:0;padding-top:0}
+    .proj:nth-of-type(even) .proj-media{order:2}
+    .proj-media{background:#eff3f6;border:1px solid var(--line);aspect-ratio:16/10;overflow:hidden;position:relative}
+    .proj-media svg{width:100%;height:100%;padding:20px}
+    .proj-media img{width:100%;height:100%;object-fit:cover}
+    .proj-media img.cover-left{object-position:left center}
+    dialog video{object-fit:cover;object-position:left center}
+    .proj-media .play{position:absolute;inset:auto 16px 16px auto;background:rgba(13,21,32,.82);color:#fff;border:0;border-radius:999px;padding:10px 16px 10px 14px;font-size:13px;display:flex;align-items:center;gap:8px;min-height:44px}
+    .proj-media .play::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+    .proj-num{font:12px var(--sans);letter-spacing:.14em;color:var(--quiet)}
+    .proj-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+    .proj h3{font:600 26px/1.35 var(--serif)}
+    .proj .one{font-size:15px;color:var(--muted);line-height:1.85;margin-top:10px}
+    .pao{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+    .pao dt{font-size:11px;letter-spacing:.1em;color:var(--blue);padding-top:3px;white-space:nowrap}
+    .pao dd{font-size:14px;color:var(--muted);line-height:1.85}
+    .pao dd strong{color:var(--ink);font-weight:600}
+    .stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin-top:18px}
+    .stack li{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:2px 8px}
+    .proj-links{display:flex;gap:22px;margin-top:16px}
+    .proj-links a,.proj-links button{background:none;border:0;padding:0;color:var(--blue);font-size:13px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid transparent}
+    .proj-links a:hover,.proj-links button:hover{border-bottom-color:var(--blue)}
+
+    .entry{display:grid;grid-template-columns:200px 1fr;gap:56px;padding:32px 0;border-top:1px solid var(--line)}
+    .entry:first-of-type{border-top:0;padding-top:0}
+    .entry time{font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+    .entry .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .entry h3{font:600 22px/1.5 var(--serif)}
+    .entry .role{font-size:13px;color:var(--blue);margin-top:4px}
+    .entry .summary{font-size:15px;color:var(--ink);margin-top:12px;line-height:1.85}
+    .entry ul{padding-left:18px;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.95}
+    .entry li+li{margin-top:4px}
+    .entry li b{color:var(--ink);font-weight:600}
+
+    .contact{background:var(--night);color:#fff;padding:96px 0 80px}
+    .contact .kicker{color:#8fb6dc}
+    .contact h2{color:#fff;margin-bottom:16px}
+    .contact-line{color:rgba(255,255,255,.7);font-size:15px;max-width:34em}
+    .icons{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px;list-style:none;padding:0}
+    .icons a{display:flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;transition:background .2s,border-color .2s;min-height:58px}
+    .icons a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+    .icons .ico{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--night);display:flex;align-items:center;justify-content:center;flex:none}
+    .icons .ico svg{width:18px;height:18px}
+    .icons .label{display:flex;flex-direction:column;line-height:1.35}
+    .icons .label b{font-weight:500;font-size:14px}
+    .icons .label small{font-size:12px;color:rgba(255,255,255,.6)}
+    footer{background:var(--night);color:rgba(255,255,255,.45);font-size:12px;padding:0 0 30px}
+    footer .wrap{border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+
+    dialog{width:min(860px,calc(100% - 32px));padding:0;border:0;background:#0d1520}
+    dialog::backdrop{background:rgba(13,21,32,.75)}
+    dialog video{display:block;width:100%}
+    .dlg-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:22px;line-height:1;color:var(--ink);z-index:2}
+
+    @media(max-width:980px){.skills{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:200px 1fr;gap:44px}.entry{grid-template-columns:160px 1fr;gap:36px}.proj{gap:32px}}
+    @media(max-width:760px){
+      .wrap,.hero-content{width:calc(100% - 40px)}
+      .nav-links{display:none}.lang-toggle{margin-left:auto}
+      .hero{min-height:88vh;align-items:flex-end}
+      .hero-bg img{object-position:30% center}
+      .hero-bg::after{background:linear-gradient(0deg,rgba(9,14,22,.95) 0%,rgba(9,14,22,.75) 36%,rgba(9,14,22,.1) 64%)}
+      .hero-content{justify-content:flex-start}.hero-text{padding:0 0 72px}.degree{white-space:normal}
+      .scroll-cue{display:none}
+      .section{padding:60px 0}
+      .about-grid{grid-template-columns:1fr;gap:28px}.about-photo{max-width:200px}
+      .skills{grid-template-columns:1fr}
+      .proj{grid-template-columns:1fr;gap:22px;padding:34px 0}
+      .proj:nth-of-type(even) .proj-media{order:0}
+      .proj h3{font-size:23px}
+      .entry{grid-template-columns:1fr;gap:6px}
+      .icons a{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">TAO Wenjian</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#about"><span class="en">About</span><span class="zh">关于我</span></a>
+        <a href="#skills"><span class="en">Skills</span><span class="zh">能力</span></a>
+        <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language / 语言">
+        <button type="button" data-lang="en" aria-pressed="true"><span>EN</span></button>
+        <button type="button" data-lang="zh" aria-pressed="false"><span>中文</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-bg"><img src="assets/hero-street.jpg" alt="" width="2400" height="1351" fetchpriority="high"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1><span class="en">TAO Wenjian</span><span class="zh">陶文键</span></h1>
+          <p class="name-alt"><span class="en">陶文键 · Albert</span><span class="zh">TAO Wenjian（Albert）</span></p>
+          <div class="hero-rule"></div>
+          <p class="degree"><span class="en">M.Sc. in Computational Social Science · Statistics</span><span class="zh">计算社会科学硕士 · 统计学</span></p>
+          <p class="school"><span class="en">The Chinese University of Hong Kong, Shenzhen</span><span class="zh">香港中文大学（深圳）</span></p>
+          <ul class="focus"><li><span class="en">AI Application Development</span><span class="zh">AI 应用开发</span></li><li><span class="en">FDE · Solutions</span><span class="zh">FDE · 解决方案</span></li></ul>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll"><span class="en">SCROLL</span><span class="zh">下滑</span></a>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <span class="kicker">01 / ABOUT</span>
+        <h2><span class="en">About me</span><span class="zh">关于我</span></h2>
+        <div class="about-grid">
+          <figure class="about-photo"><img src="assets/about-portrait.jpg" alt="Portrait of TAO Wenjian (Albert)" width="900" height="1200" loading="lazy"></figure>
+          <div class="about-body">
+            <p class="intro en">I'm TAO Wenjian (Albert), a master's student in Computational Social Science at <span class="school-big">The Chinese University of Hong Kong, Shenzhen</span>.</p>
+            <p class="intro zh">我是陶文键，<span class="school-big">香港中文大学（深圳）</span>计算社会科学硕士研究生。</p>
+
+            <p class="en">My current research looks at AI agents: as foundation models get stronger, how do the gains, costs and limits of the frameworks built around them change? I focus on cost and latency, and test whether heavy fixed instructions and frequent tool calls start to slow capable models down. <span class="cta">If you're thinking about similar questions, I'd love to compare notes.</span></p>
+            <p class="zh">我目前的研究主题是 AI Agent：基础模型能力不断提升时，围绕模型搭建的外部框架，其增益、成本与适用边界会如何变化。研究以成本和耗时为核心评价，检验大量固定指令与频繁工具调用是否会拖慢更强的模型。<span class="cta">如果你也在琢磨这些问题，欢迎随时找我聊。</span></p>
+
+            <p class="en">Professionally, at the <strong>National Supercomputing Center in Shenzhen</strong> I built a government document-review agent that is now live. At the R&amp;D Center of <strong>China Certification &amp; Inspection Group (South)</strong> I deployed a laboratory information management system as an FDE and led the product design of Amazon compliance-testing services. At <strong>Tencent</strong> I run business data analysis for WorkBuddy and packaged it into a set of automated analysis Skills that make the team's work AI-native; I also design solutions for customers in Hong Kong, China and Macao, China, and helped close WorkBuddy's first deal in that market.</p>
+            <p class="zh">在职业上，我在<strong>国家超级计算深圳中心</strong>开发了政务材料审核 Agent，目前已上线；在<strong>中检集团（南方）</strong>研发中心作为 FDE 部署了实验室信息管理系统，并牵头亚马逊检测服务产品的设计；在<strong>腾讯</strong>，我一方面负责 WorkBuddy 产品的商业数据分析，并封装一系列自动化数据分析 Skill，实现工作的 AI-Native 提效；同时为港澳市场客户设计解决方案，促成了 WorkBuddy 港澳市场的首次成单。</p>
+
+            <p class="en"><strong>I'm looking for full-time roles after I graduate in 2027. Feel free to get in touch.</strong></p>
+            <p class="zh"><strong>我正在找 2027 年毕业后的全职工作机会，欢迎随时联系我。</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <span class="kicker">02 / SKILLS</span>
+        <h2><span class="en">Skills &amp; tools</span><span class="zh">能力与工具</span></h2>
+        <div class="skills">
+          <div class="skill"><h3><span class="en">AI application development</span><span class="zh">AI 应用开发</span></h3><ul><li>Agent · Function Calling</li><li>RAG · MCP · Skills</li><li>JSON Schema · OCR</li></ul></div>
+          <div class="skill"><h3><span class="en">Engineering &amp; data</span><span class="zh">工程与数据</span></h3><ul><li>Python · FastAPI</li><li>Pandas · SQL · R</li><li><span class="en">Linux · API integration</span><span class="zh">Linux · 接口联调</span></li></ul></div>
+          <div class="skill"><h3><span class="en">Solutions &amp; delivery</span><span class="zh">方案与交付</span></h3><ul><li><span class="en">Requirements discovery</span><span class="zh">需求调研与拆解</span></li><li><span class="en">PRDs · prototypes · acceptance</span><span class="zh">PRD · 原型 · 验收</span></li><li><span class="en">Customer demos · Q&amp;A</span><span class="zh">客户演示与技术答疑</span></li></ul></div>
+          <div class="skill"><h3><span class="en">Languages</span><span class="zh">语言</span></h3><ul><li><span class="en">Mandarin (native)</span><span class="zh">中文（母语）</span></li><li><span class="en">Cantonese</span><span class="zh">粤语</span></li><li><span class="en">English · IELTS 7.0</span><span class="zh">英语 · IELTS 7.0</span></li><li><span class="en">Russian · B2</span><span class="zh">俄语 · B2</span></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <span class="kicker">03 / PROJECTS</span>
+        <h2><span class="en">Selected projects</span><span class="zh">精选项目</span></h2>
+        <div class="legend"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge fde"><span class="en">FDE · Solutions</span><span class="zh">FDE · 解决方案</span></span></div>
+
+        <article class="proj">
+          <div class="proj-media">
+            <svg viewBox="0 0 420 262" role="img" aria-label="Review pipeline diagram">
+              <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7c97ae"/></marker></defs>
+              <text x="14" y="26" font-size="10" fill="#718596" letter-spacing="1.6" font-family="sans-serif"><tspan class="en">REVIEW PIPELINE</tspan><tspan class="zh">审核链路</tspan></text>
+              <g stroke="#c9d6e1" fill="#fff"><rect x="14" y="58" width="82" height="112" rx="4"/><rect x="124" y="58" width="122" height="46" rx="4"/><rect x="124" y="124" width="122" height="46" rx="4"/><rect x="280" y="124" width="124" height="46" rx="4"/><rect x="280" y="196" width="124" height="40" rx="4" fill="#e1ebf4"/><rect x="112" y="196" width="146" height="40" rx="4" fill="#e7f3e8" stroke="#bcdcbf"/></g>
+              <g fill="#b9cbd9"><rect x="30" y="78" width="40" height="5" rx="2"/><rect x="30" y="91" width="50" height="3"/><rect x="30" y="101" width="44" height="3"/><rect x="30" y="111" width="50" height="3"/></g>
+              <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a1)"><path d="M96 81h26"/><path d="M185 104v18"/><path d="M246 147h32"/><path d="M342 170v24"/><path d="M280 216h-20"/></g>
+              <g fill="#2f5776" text-anchor="middle" font-size="12" font-family="sans-serif"><text x="55" y="148"><tspan class="en">Documents</tspan><tspan class="zh">申报材料</tspan></text><text x="185" y="86"><tspan class="en">OCR · Extract</tspan><tspan class="zh">OCR · 提取</tspan></text><text x="185" y="152"><tspan class="en">Rule checks</tspan><tspan class="zh">规则校验</tspan></text><text x="342" y="152"><tspan class="en">LLM review</tspan><tspan class="zh">模型复核</tspan></text><text x="342" y="221" font-size="11"><tspan class="en">Low confidence</tspan><tspan class="zh">低置信度</tspan></text><text x="185" y="221" fill="#2e6b34" font-size="11"><tspan class="en">Pass · Human</tspan><tspan class="zh">通过 / 人工</tspan></text></g>
+            </svg>
+          </div>
+          <div class="proj-body">
+            <p class="proj-num">01</p>
+            <div class="proj-badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge fde"><span class="en">FDE · Solutions</span><span class="zh">FDE · 解决方案</span></span><span class="badge live"><span class="en">Live</span><span class="zh">已上线</span></span></div>
+            <h3><span class="en">Government document review agent</span><span class="zh">政务材料智能审核 Agent</span></h3>
+            <p class="one en">A review service for science and technology funding applications, where I owned product design, algorithm development and application engineering.</p>
+            <p class="one zh">面向科技项目申报的审核服务，负责产品设计、算法开发和应用研发工作。</p>
+            <dl class="pao">
+              <dt><span class="en">PROBLEM</span><span class="zh">问题</span></dt>
+              <dd class="en">Reviewers checked identity, contract and tax documents by hand, field by field and across documents — slow and easy to miss.</dd>
+              <dd class="zh">工作人员要一份一份核对身份、合同、纳税材料，逐字段比对、跨材料校验，既花时间又容易漏。</dd>
+              <dt><span class="en">BUILD</span><span class="zh">做法</span></dt>
+              <dd class="en">Started from the business needs, broke the review requirements down and completed the product design. To meet those requirements, built the algorithms behind an <strong>extract → rule check → LLM review → fallback</strong> pipeline, then developed the application.</dd>
+              <dd class="zh">先理解业务需求，将审核需求拆解，后完成产品设计。针对产品的要求，搭建<strong>字段提取 → 规则校验 → 模型审核 → 异常兜底</strong>链路的算法，并完成应用开发。</dd>
+              <dt><span class="en">RESULT</span><span class="zh">结果</span></dt>
+              <dd class="en">Six review modules shipped and running; review time per file dropped from about 10 minutes to about 3.</dd>
+              <dd class="zh">6 类审核模块上线运行，单份材料审核从约 10 分钟缩到约 3 分钟。</dd>
+            </dl>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>Qwen</li><li>Function Calling</li><li>JSON Schema</li><li>OCR</li><li>Linux</li></ul>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-media">
+            <img class="cover-left" src="assets/classnova-cover.jpg" alt="ClassNova cover: AI-native multimodal note space on iPad" width="1920" height="1091" loading="lazy">
+            <button class="play" type="button" data-open="dlg-video"><span class="en">Watch demo</span><span class="zh">观看演示</span></button>
+          </div>
+          <div class="proj-body">
+            <p class="proj-num">02</p>
+            <div class="proj-badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge award"><span class="en">National 2nd Prize</span><span class="zh">全国二等奖</span></span></div>
+            <h3><span class="en">ClassNova · AI-native note space</span><span class="zh">ClassNova · AI 原生笔记空间</span></h3>
+            <p class="one en">My iPad product that turns one lecture into notes, Q&amp;A and review — National Second Prize and South China First Prize, China Collegiate Computing Contest 2026.</p>
+            <p class="one zh">我做的 iPad 产品，让一堂课顺延成笔记、问答和复习。获 2026 中国高校计算机大赛 · 移动应用创新赛全国二等奖、华南赛区一等奖。</p>
+            <dl class="pao">
+              <dt><span class="en">PROBLEM</span><span class="zh">问题</span></dt>
+              <dd class="en">Existing note apps are built for general use; they cannot close the learning-and-review loop around a university lecture.</dd>
+              <dd class="zh">目前已有的笔记软件更适用通用场景，无法针对大学生课堂场景形成学习、复习的闭环。</dd>
+              <dt><span class="en">BUILD</span><span class="zh">做法</span></dt>
+              <dd class="en">A <strong>class → notes → review → plan</strong> loop. Before class, the slides are parsed into a study guide; students take notes alongside the slides and guide, and ask questions answered with RAG. In review mode, one tap generates quizzes, mind maps and podcasts, plus a Feynman-style "teach it to the AI" exercise where the AI checks your explanation against the lesson's knowledge points and fills the gaps.</dd>
+              <dd class="zh">一条<strong>上课 → 笔记 → 复习 → 统排</strong>的闭环。上课前完成对 PPT 的解析，形成学案；结合 PPT 和学案记笔记，并支持基于 RAG 进行学习问答。复习模式下，可一键生成测验、导图、播客，以及结合费曼学习法的“讲给 AI 听”，由 AI 对照知识点进行查漏补缺。</dd>
+            </dl>
+            <ul class="stack"><li>Swift · SwiftUI</li><li>Apple Speech</li><li>Vision</li><li>LLM API</li></ul>
+            <div class="proj-links"><a href="https://testflight.apple.com/join/eN6hfQZ2" target="_blank" rel="noopener"><span class="en">Try it on TestFlight</span><span class="zh">TestFlight 下载体验</span> ↗</a><button type="button" data-open="dlg-video"><span class="en">Watch demo</span><span class="zh">观看演示</span> ▶</button></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-media">
+            <svg viewBox="0 0 420 262" role="img" aria-label="Job-application skill flow">
+              <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7c97ae"/></marker></defs>
+              <text x="14" y="26" font-size="10" fill="#718596" letter-spacing="1.6" font-family="sans-serif"><tspan class="en">AGENT SKILL · OPEN SOURCE</tspan><tspan class="zh">AGENT SKILL · 开源</tspan></text>
+              <rect x="14" y="52" width="392" height="42" rx="21" fill="#fff" stroke="#c9d6e1"/>
+              <text x="34" y="78" font-size="11" fill="#5d6873" font-family="sans-serif"><tspan class="en">“2027 grad · AI apps · Shenzhen / Shanghai · Python”</tspan><tspan class="zh">“2027届 · 找AI应用岗 · 深圳或上海 · 会Python”</tspan></text>
+              <g stroke="#c9d6e1" fill="#fff"><rect x="14" y="132" width="84" height="46" rx="4"/><rect x="117" y="132" width="84" height="46" rx="4"/><rect x="220" y="132" width="84" height="46" rx="4" fill="#e1ebf4"/><rect x="323" y="132" width="84" height="46" rx="4"/></g>
+              <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a3)"><path d="M98 155h17"/><path d="M201 155h17"/><path d="M304 155h17"/><path d="M56 94v36"/></g>
+              <g fill="#2f5776" text-anchor="middle" font-size="12" font-family="sans-serif"><text x="56" y="160"><tspan class="en">Crawl</tspan><tspan class="zh">抓取</tspan></text><text x="159" y="160"><tspan class="en">Filter</tspan><tspan class="zh">筛选</tspan></text><text x="262" y="160"><tspan class="en">You confirm</tspan><tspan class="zh">由你确认</tspan></text><text x="365" y="160"><tspan class="en">Greet</tspan><tspan class="zh">打招呼</tspan></text></g>
+              <g fill="#718596" font-size="9" text-anchor="middle" font-family="sans-serif"><text x="159" y="200"><tspan class="en">salary · language · exclusions</tspan><tspan class="zh">薪资 · 语言 · 排除项</tspan></text><text x="365" y="200"><tspan class="en">4–7s · dedup · stop on captcha</tspan><tspan class="zh">4–7 秒 · 去重 · 遇拦截即停</tspan></text></g>
+            </svg>
+          </div>
+          <div class="proj-body">
+            <p class="proj-num">03</p>
+            <div class="proj-badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge oss">Open source · MIT</span></div>
+            <h3><span class="en">boss-auto-greet · job-search agent skill</span><span class="zh">boss-auto-greet · 求职 Agent Skill</span></h3>
+            <p class="one en">A job-hunting tool I built on my own: it applies to jobs on BOSS Zhipin automatically, based on what the job seeker wants.</p>
+            <p class="one zh">独立开发的找工作神器，可根据求职者需求自动通过 BOSS 平台投递简历。</p>
+            <dl class="pao">
+              <dt><span class="en">BUILD</span><span class="zh">做法</span></dt>
+              <dd class="en">Have your agent call the tool and tell it anything you want, such as <strong>“I want to work in city A or B, I'm into industries C and D, I know technology E, and I expect a salary of xxx.”</strong> The tool then applies to matching jobs on BOSS Zhipin for you.</dd>
+              <dd class="zh">直接让你的 Agent 调用这个工具，告诉它<strong>“我想在 A 市或 B 市工作，关注 C 行业和 D 行业，会 E 技术，期望薪资 xxx 元”</strong>等任意求职要求，这个工具就会根据你的要求，自动通过 BOSS 平台投递相关岗位。</dd>
+              <dt><span class="en">DESIGN</span><span class="zh">设计思路</span></dt>
+              <dd class="en">Packaged as a Skill so any agent can use it: the agent turns plain language into structured conditions and reads them back; the tool does the crawling and rule-based filtering on salary, language and exclusions, so the model never guesses. A human approval step sits before every irreversible send; a local log makes reruns idempotent; pacing and stop-on-captcha keep the account safe. Login, preferences and records stay on the user's machine.</dd>
+              <dd class="zh">做成 Skill，任何 Agent 都能直接调用：Agent 负责把一句大白话拆成结构化条件并复述确认，工具负责抓取岗位、按薪资、语言和排除项做规则筛选，筛选结果可预期。所有不可撤回的投递前都留一步人工确认；本地记录投递状态，重复运行只补漏不重发；控制投递节奏、遇验证码即停，保护账号安全。登录状态、求职条件与记录都只留在本机。</dd>
+            </dl>
+            <ul class="stack"><li>Python</li><li>Agent Skill</li><li><span class="en">Browser automation</span><span class="zh">浏览器自动化</span></li></ul>
+            <div class="proj-links"><a href="https://github.com/alberttao-feizao/boss-auto-greet" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 查看</span> ↗</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-media">
+            <svg viewBox="0 0 420 262" role="img" aria-label="Feizao Library vault structure">
+              <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7c97ae"/></marker></defs>
+              <text x="14" y="26" font-size="10" fill="#718596" letter-spacing="1.6" font-family="sans-serif"><tspan class="en">PERSONAL VAULT · OBSIDIAN</tspan><tspan class="zh">个人信息库 · OBSIDIAN</tspan></text>
+              <rect x="14" y="46" width="176" height="164" rx="5" fill="#fff" stroke="#c9d6e1"/>
+              <rect x="14" y="46" width="176" height="26" rx="5" fill="#e1ebf4" stroke="#c9d6e1"/>
+              <text x="26" y="63" font-size="11" fill="#2f5776" font-family="sans-serif"><tspan class="en">My vault /</tspan><tspan class="zh">我的书库 /</tspan></text>
+              <g fill="#718596" font-size="10" font-family="sans-serif">
+                <text x="28" y="92"><tspan class="en">01 Profile</tspan><tspan class="zh">01 个人档案</tspan></text>
+                <text x="28" y="116"><tspan class="en">02 Experiences</tspan><tspan class="zh">02 经历素材</tspan></text>
+                <text x="28" y="140"><tspan class="en">03 Works &amp; IDs</tspan><tspan class="zh">03 作品与证件</tspan></text>
+                <text x="28" y="164"><tspan class="en">04 People cards</tspan><tspan class="zh">04 人物卡</tspan></text>
+                <text x="28" y="188"><tspan class="en">05 Automations</tspan><tspan class="zh">05 自动任务</tspan></text>
+              </g>
+              <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a4)"><path d="M192 128h30"/></g>
+              <g stroke="#c9d6e1" fill="#fff"><rect x="226" y="46" width="180" height="42" rx="4"/><rect x="226" y="98" width="180" height="42" rx="4"/><rect x="226" y="150" width="180" height="42" rx="4" fill="#e7f3e8" stroke="#bcdcbf"/></g>
+              <g fill="#2f5776" font-size="11" font-family="sans-serif" text-anchor="middle">
+                <text x="316" y="66"><tspan class="en">AI diary · daily</tspan><tspan class="zh">每日口述 → AI 日记</tspan></text>
+                <text x="316" y="118"><tspan class="en">Portrait · weekly</tspan><tspan class="zh">每周沉淀 → 个人画像</tspan></text>
+                <text x="316" y="170" fill="#2e6b34"><tspan class="en">Read vault before any task</tspan><tspan class="zh">任何任务前，先读库</tspan></text>
+              </g>
+              <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a4)"><path d="M316 88v8"/><path d="M316 140v8"/></g>
+              <text x="14" y="236" font-size="9" fill="#718596" font-family="sans-serif"><tspan class="en">Local only · Python stdlib · move, never delete</tspan><tspan class="zh">全部留在本机 · 仅用 Python 标准库 · 只移动，不删除</tspan></text>
+            </svg>
+          </div>
+          <div class="proj-body">
+            <p class="proj-num">04</p>
+            <div class="proj-badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge oss">Open source · MIT</span><span class="badge diary"><span class="en">AI Diary</span><span class="zh">AI 日记</span></span></div>
+            <h3><span class="en">Feizao Library · AI-Native Personal Information Vault</span><span class="zh">肥皂书库 · AI-Native 个人信息库</span></h3>
+            <p class="one en">An open-source Agent-based personal information system I built on my own — a private library that knows you better than you know yourself.</p>
+            <p class="one zh">独立开发的开源 Agent 个人信息系统，比你自己更懂你的个人书库！</p>
+            <dl class="pao">
+              <dt><span class="en">PROBLEM</span><span class="zh">问题</span></dt>
+              <dd class="en">In everyday work with AI, the agent cannot get a full picture of the user. Memory alone carries too little context, and building a personal vault by hand takes time and slows collaboration down.</dd>
+              <dd class="zh">在日常和 AI 协作的过程中，无法做到让 AI 全面了解使用者。纯靠 Memory 的信息量过短。自行搭建信息库的话，耗时费力，且协作效率低。</dd>
+              <dt><span class="en">BUILD</span><span class="zh">做法</span></dt>
+              <dd class="en">A few interview rounds create a fixed structure: profile, experiences, documents, work and people cards. Each day, a few casual lines in today's note about what happened are turned into an <strong>AI diary</strong> that evening, and distilled into a <strong>personal portrait</strong> every week. Before any task, let the AI read the vault first and its answers fit the user.</dd>
+              <dd class="zh">几轮访谈后生成固定目录：档案、经历、证件、作品、人物卡。通过搭建起的信息库，每天在今日笔记随口说几句今天发生的事情，当晚就可以转写成 <strong>AI 日记</strong>，并且每周自动沉淀进个人画像。任何任务开始前，先让 AI 阅读信息库即可给出贴合使用者信息的回答。</dd>
+              <dt><span class="en">DESIGN</span><span class="zh">设计</span></dt>
+              <dd class="en">A build script, templates and runbooks sort each new type of file into the right module. Sensitive information can be stored separately so the model cannot read it day to day; everything stays on your machine, and Obsidian makes human–AI collaboration easy.</dd>
+              <dd class="zh">一个建库脚本、模板与运行手册，就可以将发来新类型的文件分到对应模块整理起来；敏感信息可以单独存放防止模型日常阅读；一切信息留在本机，通过 Obsidian 方便人机协同工作。</dd>
+            </dl>
+            <ul class="stack"><li>Python</li><li>Obsidian</li><li>Markdown</li><li>Agent Skill</li><li><span class="en">Automations</span><span class="zh">自动任务</span></li></ul>
+            <div class="proj-links"><a href="https://github.com/alberttao-feizao/feizaolibrary" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 查看</span> ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <span class="kicker">04 / EXPERIENCE</span>
+        <h2><span class="en">Work experience</span><span class="zh">工作经历</span></h2>
+
+        <article class="entry">
+          <div><time><span class="en">May 2026 — Present</span><span class="zh">2026.05 — 至今</span></time><div class="badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge fde">FDE</span></div></div>
+          <div>
+            <h3><span class="en">Tencent</span><span class="zh">腾讯</span></h3>
+            <p class="role"><span class="en">Industry Applications · WorkBuddy · Cloud &amp; Smart Industries Group</span><span class="zh">行业应用 · WorkBuddy · 云与智慧产业事业群</span></p>
+            <p class="summary en">As an AI-native human, pushing WorkBuddy to raise the team's efficiency inside and solve customers' problems outside.</p>
+            <p class="summary zh">作为 AI-Native Human，推进 WorkBuddy 对内提高部门效率，对外解决客户问题。</p>
+            <ul class="en">
+              <li><b>Agent tooling:</b> packaged recurring analysis into Skills with MCP data access and fixed metric definitions, delivered as shared analysis for the team.</li>
+              <li><b>Systems integration:</b> connected automated marketing on Tencent's customer data platform; found bottlenecks in the marketing automation system and drove the fixes.</li>
+              <li><b>Customer delivery:</b> led pre-sales support and solution design for WorkBuddy in Hong Kong, China and Macao, China, closed the market's first deal (0→1), and wrote the go-global partnership proposal with HKTDC's GoGBA.</li>
+            </ul>
+            <ul class="zh">
+              <li><b>Agent 工具开发：</b>把反复要做的分析封装成 Skill，MCP 自动取数、口径固化，交付团队共用分析。</li>
+              <li><b>系统集成：</b>打通腾讯客户数据平台的自动化营销；发现营销自动化系统的瓶颈并推动修复。</li>
+              <li><b>客户交付：</b>负责 WorkBuddy 港澳地区市场的售前支持、解决方案设计，促成 WorkBuddy 港澳市场 0→1 首次成单，并执笔撰写与香港贸发局 GoGBA 的出海合作方案。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div><time><span class="en">Sep 2025 — Feb 2026</span><span class="zh">2025.09 — 2026.02</span></time><div class="badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge fde">FDE</span></div></div>
+          <div>
+            <h3><span class="en">National Supercomputing Center in Shenzhen</span><span class="zh">国家超级计算深圳中心</span></h3>
+            <p class="role"><span class="en">LLM Application Development Engineer</span><span class="zh">大模型应用开发工程师</span></p>
+            <p class="summary en">Built a government document-review agent end to end, from product design and algorithms to a live service.</p>
+            <p class="summary zh">负责政务材料审核 Agent 的产品设计、算法开发与应用研发，从需求拆解一直做到上线。</p>
+            <ul class="en">
+              <li><b>Requirements → design:</b> broke the manual review process into a requirements table, defining the fields, validation rules and human-review boundaries for six modules including identity, contract and tax documents.</li>
+              <li><b>Algorithm pipeline:</b> combined OCR with a Qwen model in an <strong>extract → rule check → LLM review → fallback</strong> pipeline. The model outputs structured fields under a JSON Schema; a regex rule library and cross-document consistency checks make the decision; confidence thresholds send uncertain cases to a person.</li>
+              <li><b>Agent engineering:</b> orchestrated the review flow with ReAct and Function Calling, routing each document type to its module and tool calls.</li>
+              <li><b>Delivery:</b> served the agent through FastAPI, evaluated a third-party OCR service before optimizing our own pipeline for the scenario, and deployed on Linux cloud servers. It is live, cutting review time per file from about 10 minutes to about 3.</li>
+            </ul>
+            <ul class="zh">
+              <li><b>需求到设计：</b>将人工审核流程拆解为需求对照表，定义身份、合同、纳税等 6 类审核模块的字段、校验规则与人工复核边界。</li>
+              <li><b>算法链路：</b>集成 OCR 与千问模型，构建<strong>字段提取 → 规则校验 → 模型审核 → 异常兜底</strong>链路。模型按 JSON Schema 输出结构化字段，结论由正则规则库与跨材料一致性校验共同裁决，低于置信度阈值的结果自动转人工。</li>
+              <li><b>Agent 工程：</b>基于 ReAct 与 Function Calling 编排审核流程，按材料类型路由到对应模块与工具调用。</li>
+              <li><b>部署上线：</b>以 FastAPI 提供服务；评估第三方 OCR 方案后按场景自主优化链路，部署于 Linux 云服务器。目前已上线，单份材料审核从约 10 分钟缩短到约 3 分钟。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div><time><span class="en">Jan 2025 — Jun 2025</span><span class="zh">2025.01 — 2025.06</span></time><div class="badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge fde">FDE</span></div></div>
+          <div>
+            <h3><span class="en">China Certification &amp; Inspection Group (South)</span><span class="zh">中检集团（南方）</span></h3>
+            <p class="role"><span class="en">Product Engineer · R&amp;D Center</span><span class="zh">研发中心 · 产品工程师</span></p>
+            <p class="summary en">Deploying information management systems and developing testing-service products.</p>
+            <p class="summary zh">信息管理系统的部署与检测服务产品研发。</p>
+            <ul class="en">
+              <li><b>Development &amp; deployment:</b> deployed a laboratory information management system on Huoban Cloud and developed an equipment failure prediction model; carried out AI efficiency upgrades and risk monitoring in production.</li>
+              <li><b>RAG Q&amp;A system:</b> built a question-answering model over certification documents where every answer points back to the source manual, then completed model evaluation and API integration.</li>
+              <li><b>Product development:</b> created PRDs, prototypes and acceptance cases for compliance testing on Amazon Japan and EU, and launched two testing-service products.</li>
+            </ul>
+            <ul class="zh">
+              <li><b>开发与部署：</b>部署基于伙伴云的实验室信息管理系统，并开发设备故障预测模型；在生产环境下进行 AI 提效改造和风险监控。</li>
+              <li><b>RAG 问答系统：</b>在检验认证文档上搭建知识问答模型，每个答案都指向手册原文，并完成模型评测和接口联调。</li>
+              <li><b>产品研发：</b>为亚马逊日本站、欧洲站的合规测试业务制作 PRD、原型和验收用例，并推出两款检测服务产品。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <span class="kicker">05 / CONTACT</span>
+        <h2><span class="en">Contact</span><span class="zh">联系我</span></h2>
+        <p class="contact-line"><span class="en">Open to full-time AI application development and FDE / solutions roles after graduating in 2027.</span><span class="zh">如果你有 2027 年毕业后的 AI 应用开发或 FDE / 解决方案机会，欢迎找我聊聊。</span></p>
+        <ul class="icons">
+          <li><a href="mailto:1368396387@qq.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span class="label"><b><span class="en">Email</span><span class="zh">邮箱</span></b><small>1368396387@qq.com</small></span></a></li>
+          <li><a href="https://github.com/alberttao-feizao" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></span><span class="label"><b>GitHub</b><small>alberttao-feizao</small></span></a></li>
+          <li><a class="resume-link" href="assets/Wenjian_Tao_Resume_EN_AI_Dev.pdf" data-href-en="assets/Wenjian_Tao_Resume_EN_AI_Dev.pdf" data-href-zh="assets/Wenjian_Tao_Resume_ZH_AI_Dev.pdf" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="label"><b><span class="en">Résumé</span><span class="zh">简历</span></b><small><span class="en">Encrypted PDF · ask for the password</span><span class="zh">已加密 PDF · 密码请邮件索取</span></small></span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 TAO Wenjian (Albert) · 陶文键</div></footer>
+
+  <dialog id="dlg-video" aria-label="ClassNova demo">
+    <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
+    <video controls preload="none" playsinline poster="assets/classnova-cover.jpg" src="assets/classnova-demo.mp4"></video>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var titles = { en: 'TAO Wenjian (Albert) · AI Application Development', zh: '陶文键 · AI 应用开发' };
+      var buttons = document.querySelectorAll('.lang-toggle button');
+      function setLang(lang) {
+        root.classList.remove('lang-en', 'lang-zh');
+        root.classList.add('lang-' + lang);
+        root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        document.title = titles[lang];
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+        document.querySelectorAll('.resume-link').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href-' + lang)); });
+        try { localStorage.setItem('site-lang', lang); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+      setLang(saved === 'zh' ? 'zh' : 'en');
+      buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+
+      var nav = document.querySelector('#nav');
+      var hero = document.querySelector('.hero');
+      function onScroll() { nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      document.querySelectorAll('[data-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = document.getElementById(btn.getAttribute('data-open'));
+          if (d && typeof d.showModal === 'function') d.showModal();
+        });
+      });
+      document.querySelectorAll('dialog').forEach(function (d) {
+        d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+        d.querySelectorAll('[data-close]').forEach(function (c) { c.addEventListener('click', function () { d.close(); }); });
+        d.addEventListener('close', function () { d.querySelectorAll('video').forEach(function (v) { v.pause(); }); });
+      });
+    })();
+  </script>
+</body>
+</html>
