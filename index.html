@@ -302,23 +302,23 @@
               <text x="34" y="78" font-size="11" fill="#5d6873" font-family="sans-serif"><tspan class="en">“2027 grad · AI apps · Shenzhen / Shanghai · Python”</tspan><tspan class="zh">“2027届 · 找AI应用岗 · 深圳或上海 · 会Python”</tspan></text>
               <g stroke="#c9d6e1" fill="#fff"><rect x="14" y="132" width="84" height="46" rx="4"/><rect x="117" y="132" width="84" height="46" rx="4"/><rect x="220" y="132" width="84" height="46" rx="4" fill="#e1ebf4"/><rect x="323" y="132" width="84" height="46" rx="4"/></g>
               <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a3)"><path d="M98 155h17"/><path d="M201 155h17"/><path d="M304 155h17"/><path d="M56 94v36"/></g>
-              <g fill="#2f5776" text-anchor="middle" font-size="12" font-family="sans-serif"><text x="56" y="160"><tspan class="en">Crawl</tspan><tspan class="zh">抓取</tspan></text><text x="159" y="160"><tspan class="en">Filter</tspan><tspan class="zh">筛选</tspan></text><text x="262" y="160"><tspan class="en">You confirm</tspan><tspan class="zh">由你确认</tspan></text><text x="365" y="160"><tspan class="en">Greet</tspan><tspan class="zh">打招呼</tspan></text></g>
-              <g fill="#718596" font-size="9" text-anchor="middle" font-family="sans-serif"><text x="159" y="200"><tspan class="en">salary · language · exclusions</tspan><tspan class="zh">薪资 · 语言 · 排除项</tspan></text><text x="365" y="200"><tspan class="en">4–7s · dedup · stop on captcha</tspan><tspan class="zh">4–7 秒 · 去重 · 遇拦截即停</tspan></text></g>
+              <g fill="#2f5776" text-anchor="middle" font-size="12" font-family="sans-serif"><text x="56" y="160"><tspan class="en">Crawl</tspan><tspan class="zh">抓取</tspan></text><text x="159" y="160"><tspan class="en">Filter</tspan><tspan class="zh">筛选</tspan></text><text x="262" y="160"><tspan class="en">Apply</tspan><tspan class="zh">逐个投递</tspan></text><text x="365" y="160"><tspan class="en">Log &amp; dedup</tspan><tspan class="zh">记录去重</tspan></text></g>
+              <g fill="#718596" font-size="9" text-anchor="middle" font-family="sans-serif"><text x="159" y="200"><tspan class="en">salary · language · exclusions</tspan><tspan class="zh">薪资 · 语言 · 排除项</tspan></text><text x="365" y="200"><tspan class="en">4–7s · dedup · pause on captcha</tspan><tspan class="zh">4–7 秒 · 去重 · 遇验证码暂停</tspan></text></g>
             </svg>
           </div>
           <div class="proj-body">
             <p class="proj-num">03</p>
             <div class="proj-badges"><span class="badge dev"><span class="en">AI App Dev</span><span class="zh">AI 应用开发</span></span><span class="badge oss">Open source · MIT</span></div>
             <h3><span class="en">boss-auto-greet · job-search agent skill</span><span class="zh">boss-auto-greet · 求职 Agent Skill</span></h3>
-            <p class="one en">A job-hunting tool I built on my own: it applies to jobs on BOSS Zhipin automatically, based on what the job seeker wants.</p>
-            <p class="one zh">独立开发的找工作神器，可根据求职者需求自动通过 BOSS 平台投递简历。</p>
+            <p class="one en">A job-hunting tool I built on my own: it applies to jobs on BOSS Zhipin and Liepin automatically, based on what the job seeker wants.</p>
+            <p class="one zh">独立开发的找工作神器，可根据求职者需求自动通过 BOSS直聘和猎聘平台投递简历。</p>
             <dl class="pao">
               <dt><span class="en">BUILD</span><span class="zh">做法</span></dt>
-              <dd class="en">Have your agent call the tool and tell it anything you want, such as <strong>“I want to work in city A or B, I'm into industries C and D, I know technology E, and I expect a salary of xxx.”</strong> The tool then applies to matching jobs on BOSS Zhipin for you.</dd>
-              <dd class="zh">直接让你的 Agent 调用这个工具，告诉它<strong>“我想在 A 市或 B 市工作，关注 C 行业和 D 行业，会 E 技术，期望薪资 xxx 元”</strong>等任意求职要求，这个工具就会根据你的要求，自动通过 BOSS 平台投递相关岗位。</dd>
+              <dd class="en">Have your agent call the tool and tell it anything you want, such as <strong>“I want to work in city A or B, I'm into industries C and D, I know technology E, and I expect a salary of xxx.”</strong> The tool then applies to matching jobs on BOSS Zhipin or Liepin for you.</dd>
+              <dd class="zh">直接让你的 Agent 调用这个工具，告诉它<strong>“我想在 A 市或 B 市工作，关注 C 行业和 D 行业，会 E 技术，期望薪资 xxx 元”</strong>等任意求职要求，这个工具就会根据你的要求，自动通过 BOSS 平台或猎聘投递相关岗位。</dd>
               <dt><span class="en">DESIGN</span><span class="zh">设计思路</span></dt>
-              <dd class="en">Packaged as a Skill so any agent can use it: the agent turns plain language into structured conditions and reads them back; the tool does the crawling and rule-based filtering on salary, language and exclusions, so the model never guesses. A human approval step sits before every irreversible send; a local log makes reruns idempotent; pacing and stop-on-captcha keep the account safe. Login, preferences and records stay on the user's machine.</dd>
-              <dd class="zh">做成 Skill，任何 Agent 都能直接调用：Agent 负责把一句大白话拆成结构化条件并复述确认，工具负责抓取岗位、按薪资、语言和排除项做规则筛选，筛选结果可预期。所有不可撤回的投递前都留一步人工确认；本地记录投递状态，重复运行只补漏不重发；控制投递节奏、遇验证码即停，保护账号安全。登录状态、求职条件与记录都只留在本机。</dd>
+              <dd class="en">The agent turns plain language into structured conditions and reads them back, then hands them to the matching crawler to pull job listings. Results are filtered by rules on salary, language and exclusions. Applications then go out one job link at a time; a local log records what has been sent so nothing is applied to twice; pacing is throttled and everything pauses on a captcha — more throughput without putting the account at risk.</dd>
+              <dd class="zh">Agent 负责把一句大白话拆成结构化条件并复述确认后，转交给对应的爬虫工具抓取岗位。再按照薪资、语言和排除项做规则筛选。最后按照每个岗位链接逐个投递；本地记录投递状态，不重发已投递过的岗位；控制投递节奏、遇验证码暂停。在提高效率的同时保护账号安全。</dd>
             </dl>
             <ul class="stack"><li>Python</li><li>Agent Skill</li><li><span class="en">Browser automation</span><span class="zh">浏览器自动化</span></li></ul>
             <div class="proj-links"><a href="https://github.com/alberttao-feizao/boss-auto-greet" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 查看</span> ↗</a></div>
