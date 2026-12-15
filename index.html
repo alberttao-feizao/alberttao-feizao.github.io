@@ -295,16 +295,8 @@
 
         <article class="proj">
           <div class="proj-media">
-            <svg viewBox="0 0 420 262" role="img" aria-label="Job-application skill flow">
-              <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7c97ae"/></marker></defs>
-              <text x="14" y="26" font-size="10" fill="#718596" letter-spacing="1.6" font-family="sans-serif"><tspan class="en">AGENT SKILL · OPEN SOURCE</tspan><tspan class="zh">AGENT SKILL · 开源</tspan></text>
-              <rect x="14" y="52" width="392" height="42" rx="21" fill="#fff" stroke="#c9d6e1"/>
-              <text x="34" y="78" font-size="11" fill="#5d6873" font-family="sans-serif"><tspan class="en">“2027 grad · AI apps · Shenzhen / Shanghai · Python”</tspan><tspan class="zh">“2027届 · 找AI应用岗 · 深圳或上海 · 会Python”</tspan></text>
-              <g stroke="#c9d6e1" fill="#fff"><rect x="14" y="132" width="84" height="46" rx="4"/><rect x="117" y="132" width="84" height="46" rx="4"/><rect x="220" y="132" width="84" height="46" rx="4" fill="#e1ebf4"/><rect x="323" y="132" width="84" height="46" rx="4"/></g>
-              <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a3)"><path d="M98 155h17"/><path d="M201 155h17"/><path d="M304 155h17"/><path d="M56 94v36"/></g>
-              <g fill="#2f5776" text-anchor="middle" font-size="12" font-family="sans-serif"><text x="56" y="160"><tspan class="en">Crawl</tspan><tspan class="zh">抓取</tspan></text><text x="159" y="160"><tspan class="en">Filter</tspan><tspan class="zh">筛选</tspan></text><text x="262" y="160"><tspan class="en">Apply</tspan><tspan class="zh">逐个投递</tspan></text><text x="365" y="160"><tspan class="en">Log &amp; dedup</tspan><tspan class="zh">记录去重</tspan></text></g>
-              <g fill="#718596" font-size="9" text-anchor="middle" font-family="sans-serif"><text x="159" y="200"><tspan class="en">salary · language · exclusions</tspan><tspan class="zh">薪资 · 语言 · 排除项</tspan></text><text x="365" y="200"><tspan class="en">4–7s · dedup · pause on captcha</tspan><tspan class="zh">4–7 秒 · 去重 · 遇验证码暂停</tspan></text></g>
-            </svg>
+            <img class="cover-left" src="assets/boss-auto-greet-cover.jpg" alt="boss-auto-greet cover: desktop agent skill for BOSS Zhipin and Liepin auto-apply" width="1920" height="1080" loading="lazy">
+            <button class="play" type="button" data-open="dlg-boss-demo"><span class="en">Watch demo</span><span class="zh">观看演示</span></button>
           </div>
           <div class="proj-body">
             <p class="proj-num">03</p>
@@ -321,7 +313,7 @@
               <dd class="zh">Agent 负责把一句大白话拆成结构化条件并复述确认后，转交给对应的爬虫工具抓取岗位。再按照薪资、语言和排除项做规则筛选。最后按照每个岗位链接逐个投递；本地记录投递状态，不重发已投递过的岗位；控制投递节奏、遇验证码暂停。在提高效率的同时保护账号安全。</dd>
             </dl>
             <ul class="stack"><li>Python</li><li>Agent Skill</li><li><span class="en">Browser automation</span><span class="zh">浏览器自动化</span></li></ul>
-            <div class="proj-links"><a href="https://github.com/alberttao-feizao/boss-auto-greet" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 查看</span> ↗</a></div>
+            <div class="proj-links"><a href="https://github.com/alberttao-feizao/boss-auto-greet" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 查看</span> ↗</a><button type="button" data-open="dlg-boss-demo"><span class="en">Watch demo</span><span class="zh">观看演示</span> ▶</button></div>
           </div>
         </article>
 
@@ -462,6 +454,11 @@
   <dialog id="dlg-video" aria-label="ClassNova demo">
     <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
     <video controls preload="none" playsinline poster="assets/classnova-cover.jpg" src="assets/classnova-demo.mp4"></video>
+  </dialog>
+
+  <dialog id="dlg-boss-demo" aria-label="boss-auto-greet demo">
+    <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
+    <video controls preload="none" playsinline poster="assets/boss-auto-greet-cover.jpg" src="assets/boss-auto-greet-demo.mp4"></video>
   </dialog>
 
   <script>
