@@ -319,29 +319,8 @@
 
         <article class="proj">
           <div class="proj-media">
-            <svg viewBox="0 0 420 262" role="img" aria-label="Feizao Library vault structure">
-              <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7c97ae"/></marker></defs>
-              <text x="14" y="26" font-size="10" fill="#718596" letter-spacing="1.6" font-family="sans-serif"><tspan class="en">PERSONAL VAULT · OBSIDIAN</tspan><tspan class="zh">个人信息库 · OBSIDIAN</tspan></text>
-              <rect x="14" y="46" width="176" height="164" rx="5" fill="#fff" stroke="#c9d6e1"/>
-              <rect x="14" y="46" width="176" height="26" rx="5" fill="#e1ebf4" stroke="#c9d6e1"/>
-              <text x="26" y="63" font-size="11" fill="#2f5776" font-family="sans-serif"><tspan class="en">My vault /</tspan><tspan class="zh">我的书库 /</tspan></text>
-              <g fill="#718596" font-size="10" font-family="sans-serif">
-                <text x="28" y="92"><tspan class="en">01 Profile</tspan><tspan class="zh">01 个人档案</tspan></text>
-                <text x="28" y="116"><tspan class="en">02 Experiences</tspan><tspan class="zh">02 经历素材</tspan></text>
-                <text x="28" y="140"><tspan class="en">03 Works &amp; IDs</tspan><tspan class="zh">03 作品与证件</tspan></text>
-                <text x="28" y="164"><tspan class="en">04 People cards</tspan><tspan class="zh">04 人物卡</tspan></text>
-                <text x="28" y="188"><tspan class="en">05 Automations</tspan><tspan class="zh">05 自动任务</tspan></text>
-              </g>
-              <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a4)"><path d="M192 128h30"/></g>
-              <g stroke="#c9d6e1" fill="#fff"><rect x="226" y="46" width="180" height="42" rx="4"/><rect x="226" y="98" width="180" height="42" rx="4"/><rect x="226" y="150" width="180" height="42" rx="4" fill="#e7f3e8" stroke="#bcdcbf"/></g>
-              <g fill="#2f5776" font-size="11" font-family="sans-serif" text-anchor="middle">
-                <text x="316" y="66"><tspan class="en">AI diary · daily</tspan><tspan class="zh">每日口述 → AI 日记</tspan></text>
-                <text x="316" y="118"><tspan class="en">Portrait · weekly</tspan><tspan class="zh">每周沉淀 → 个人画像</tspan></text>
-                <text x="316" y="170" fill="#2e6b34"><tspan class="en">Read vault before any task</tspan><tspan class="zh">任何任务前，先读库</tspan></text>
-              </g>
-              <g fill="none" stroke="#7c97ae" stroke-width="1.5" marker-end="url(#a4)"><path d="M316 88v8"/><path d="M316 140v8"/></g>
-              <text x="14" y="236" font-size="9" fill="#718596" font-family="sans-serif"><tspan class="en">Local only · Python stdlib · move, never delete</tspan><tspan class="zh">全部留在本机 · 仅用 Python 标准库 · 只移动，不删除</tspan></text>
-            </svg>
+            <img class="cover-left" src="assets/feizaolibrary-cover.jpg" alt="Feizao Library cover: AI-native Obsidian personal information vault" width="1920" height="1080" loading="lazy">
+            <button class="play" type="button" data-open="dlg-feizao-demo"><span class="en">Watch demo</span><span class="zh">观看演示</span></button>
           </div>
           <div class="proj-body">
             <p class="proj-num">04</p>
@@ -361,7 +340,7 @@
               <dd class="zh">一个建库脚本、模板与运行手册，就可以将发来新类型的文件分到对应模块整理起来；敏感信息可以单独存放防止模型日常阅读；一切信息留在本机，通过 Obsidian 方便人机协同工作。</dd>
             </dl>
             <ul class="stack"><li>Python</li><li>Obsidian</li><li>Markdown</li><li>Agent Skill</li><li><span class="en">Automations</span><span class="zh">自动任务</span></li></ul>
-            <div class="proj-links"><a href="https://github.com/alberttao-feizao/feizaolibrary" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 查看</span> ↗</a></div>
+            <div class="proj-links"><a href="https://github.com/alberttao-feizao/feizaolibrary" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 查看</span> ↗</a><button type="button" data-open="dlg-feizao-demo"><span class="en">Watch demo</span><span class="zh">观看演示</span> ▶</button></div>
           </div>
         </article>
       </div>
@@ -459,6 +438,11 @@
   <dialog id="dlg-boss-demo" aria-label="boss-auto-greet demo">
     <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
     <video controls preload="none" playsinline poster="assets/boss-auto-greet-cover.jpg" src="assets/boss-auto-greet-demo.mp4"></video>
+  </dialog>
+
+  <dialog id="dlg-feizao-demo" aria-label="Feizao Library demo">
+    <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
+    <video controls preload="none" playsinline poster="assets/feizaolibrary-cover.jpg" src="assets/feizaolibrary-demo.mp4"></video>
   </dialog>
 
   <script>
